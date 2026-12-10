@@ -47,7 +47,7 @@ export default function WeeklyProgress({ habits, today }: WeeklyProgressProps) {
               className={`stroke-brand transition-[stroke-dashoffset] duration-300 ease-out ${week.percent === 0 ? "opacity-0" : ""}`}
             />
           </svg>
-          <span className="text-[30px] font-bold tabular-nums">{week.percent}%</span>
+          <span className="text-[26px] font-bold tabular-nums">{week.percent}%</span>
         </div>
         <div>
           <p className="font-semibold">{t.progress.marks(week.done, week.total)}</p>

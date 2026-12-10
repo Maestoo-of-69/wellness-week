@@ -12,7 +12,6 @@
   <path d="M0 214C92 158 176 182 262 200S402 160 480 190V300H0Z" fill="url(#h2)"/>
   <path d="M0 262C110 214 208 234 304 246S426 230 480 238V300H0Z" fill="url(#h3)"/>
   <path d="M30 300C92 262 214 284 236 250S120 222 168 200 318 208 330 178 306 154 336 146" fill="none" stroke="#fff6df" stroke-width="13" stroke-linecap="round"/>
-  <g stroke="#fff" stroke-width="3"><g fill="#0d6fd6"><circle cx="74" cy="281" r="11"/><circle cx="160" cy="271" r="10"/><circle cx="234" cy="252" r="9.500"/><circle cx="160" cy="216" r="9"/></g><g fill="#fff" stroke="#0d6fd6"><circle cx="236" cy="200" r="7"/><circle cx="324" cy="188" r="6"/><circle cx="334" cy="147" r="5"/></g></g>
-  <g fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M69 281l4 4 7-8M155.500 271l3.500 3.500 6-7M229.700 252l3.300 3.300 6-6.800M156 216l3 3 5.500-6"/></g>
+  <g fill="#fff" stroke="#0d6fd6" stroke-width="4"><circle cx="74" cy="281" r="10"/><circle cx="160" cy="271" r="9.500"/><circle cx="234" cy="252" r="9"/><circle cx="160" cy="216" r="8"/><circle cx="236" cy="200" r="7"/><circle cx="324" cy="188" r="6"/><circle cx="334" cy="147" r="5"/></g>
   <g fill="#14663c"><path d="M400 246l17-46 17 46Z"/><path d="M426 252l13-36 13 36Z" opacity=".85"/><path d="M26 236l12-34 12 34Z" opacity=".8"/></g>
 </svg>

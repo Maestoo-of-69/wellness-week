@@ -10,7 +10,7 @@ interface StatisticsCardProps {
 
 export default function StatisticsCard({ icon, tone, label, value, hint }: StatisticsCardProps) {
   return (
-    <li className="flex gap-4 rounded-card border border-line bg-card p-5 shadow-card">
+    <li className="flex flex-col gap-3 rounded-card border border-line bg-card p-4 sm:flex-row sm:gap-4 sm:p-5 shadow-card">
       <span className={`grid size-11 shrink-0 place-items-center rounded-tile ${tone}`}>
         <Icon name={icon} className="size-6" />
       </span>

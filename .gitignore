@@ -4,3 +4,6 @@
 next-env.d.ts
 *.tsbuildinfo
 .env*
+
+# written by "next dev", not part of the project
+AGENTS.md

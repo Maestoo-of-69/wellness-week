@@ -5,8 +5,13 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin", "cyrillic"], display: "swap", variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "Wellness Week: healthy habit tracker",
+  // The title depends on the language, so Dashboard renders it.
   description: "Choose daily healthy habits, mark them for seven days and see your weekly progress.",
+  openGraph: {
+    title: "Wellness Week: healthy habit tracker",
+    description: "Choose daily healthy habits, mark them for seven days and see your weekly progress.",
+    type: "website",
+  },
 };
 
 // Runs before the first paint, so the saved theme and language never flash.

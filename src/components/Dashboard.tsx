@@ -56,9 +56,7 @@ export default function Dashboard({
   }, [persist, week]);
 
   useEffect(() => {
-    if (!persist) return;
-    document.documentElement.lang = lang;
-    document.title = dictionaries[lang].title;
+    if (persist) document.documentElement.lang = lang;
   }, [persist, lang]);
 
   useEffect(() => {
@@ -135,6 +133,7 @@ export default function Dashboard({
 
   return (
     <I18nContext value={t}>
+      <title>{t.title}</title>
       <a
         href="#habits"
         className="fixed top-2 left-2 z-10 -translate-y-20 rounded-full bg-card px-5 py-3 font-semibold text-brand-ink shadow-card focus:translate-y-0"
@@ -168,7 +167,7 @@ export default function Dashboard({
             <h2 id="stats-title" className="mb-4 text-xl font-bold">
               {t.stats.heading}
             </h2>
-            <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <ul className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
               <StatisticsCard
                 icon="check"
                 tone="bg-brand-soft text-brand-ink"
@@ -225,7 +224,7 @@ export default function Dashboard({
               />
             </section>
 
-            <div className="grid grid-cols-1 content-start gap-5 md:grid-cols-2 lg:col-span-4 lg:grid-cols-1">
+            <div className="grid grid-cols-1 content-start gap-5 md:grid-cols-2 lg:sticky lg:top-4 lg:col-span-4 lg:grid-cols-1 lg:self-start">
               <WeeklyProgress habits={habits} today={today} />
               <AdviceList habits={habits} today={today} />
             </div>

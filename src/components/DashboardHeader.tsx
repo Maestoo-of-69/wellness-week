@@ -16,7 +16,7 @@ const LANGS: { code: Lang; label: string; name: string }[] = [
 export default function DashboardHeader({ lang, dark, onLangChange, onThemeToggle }: DashboardHeaderProps) {
   const t = useT();
   return (
-    <header className="flex flex-wrap items-center gap-x-6 gap-y-3 py-4">
+    <header className="flex flex-wrap items-center gap-x-2 gap-y-3 md:gap-x-6 py-4">
       <div className="flex items-center gap-2.5 text-lg font-bold whitespace-nowrap">
         <span className="grid size-9 place-items-center rounded-xl bg-linear-to-b from-(--btn-from) to-(--btn-to) text-on-btn">
           <Icon name="check" className="size-6" />
@@ -49,7 +49,7 @@ export default function DashboardHeader({ lang, dark, onLangChange, onThemeToggl
               title={name}
               aria-pressed={lang === code}
               onClick={() => onLangChange(code)}
-              className="min-h-10 min-w-10 rounded-full text-sm font-semibold text-muted transition-colors hover:text-brand-ink aria-pressed:bg-brand-soft aria-pressed:text-brand-ink"
+              className="min-h-11 min-w-11 rounded-full text-sm font-semibold text-muted transition-colors hover:text-brand-ink aria-pressed:bg-brand-soft aria-pressed:text-brand-ink"
             >
               {label}
             </button>

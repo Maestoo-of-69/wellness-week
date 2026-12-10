@@ -126,6 +126,10 @@
   h3 {
     text-wrap: balance;
   }
+
+  p {
+    text-wrap: pretty;
+  }
 }
 
 /* A returning visitor must not see the sample week before the saved one is restored. */
