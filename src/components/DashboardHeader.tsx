@@ -49,7 +49,7 @@ export default function DashboardHeader({ lang, dark, onLangChange, onThemeToggl
               title={name}
               aria-pressed={lang === code}
               onClick={() => onLangChange(code)}
-              className="min-h-11 min-w-11 rounded-full text-sm font-semibold text-muted transition-colors hover:text-brand-ink aria-pressed:bg-brand-soft aria-pressed:text-brand-ink"
+              className="min-h-11 min-w-10 rounded-full text-sm font-semibold text-muted transition-colors hover:text-brand-ink aria-pressed:bg-brand-soft aria-pressed:text-brand-ink"
             >
               {label}
             </button>
