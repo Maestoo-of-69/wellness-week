@@ -3,16 +3,16 @@
 AVEGA helps a university notice early when a student's health or mood starts to slip.
 A student keeps a weekly habit tracker and a short daily check-in (pulse, blood pressure, sleep, mood, stress, energy).
 AVEGA compares every new value with the student's own usual range and shows the curator only what the student agreed to share.
-The curator sees the group sorted by urgency, writes to the student and sets a case status; every look at a student's data goes into an access log the student can read.
+The curator picks one of six groups (or all of them) and sees it sorted by urgency, writes to the student and sets a case status; every look at a student's data goes into an access log the student can read.
 
 Final project for the course "Introduction to Web Design" (topic 8, Wellness Week: Healthy Habit Tracker). This is an MVP:
-all people and readings in the demo are fictional, the "wearable" values are simulated, and the signals are **not a diagnosis**.
+all people and readings in the demo are fictional (the six ISU-25 groups keep their real sizes, 80 students in all, but every name is made up and matches no real student), the "wearable" values are simulated, and the signals are **not a diagnosis**.
 
 ![The student's overview on a desktop screen](docs/screenshots/desktop.png)
 
-| Student: daily check-in | Curator: the group | Curator: one student |
+| Student: daily check-in | Curator: the groups | Curator: one student |
 |---|---|---|
-| ![My health](docs/screenshots/health.png) | ![My group](docs/screenshots/curator-group.png) | ![Student card](docs/screenshots/curator-student.png) |
+| ![My health](docs/screenshots/health.png) | ![My groups](docs/screenshots/curator-group.png) | ![Student card](docs/screenshots/curator-student.png) |
 
 ## Two roles
 
@@ -25,9 +25,9 @@ The server checks the role on every request, so a student cannot open curator da
 - Curator: what to share (body, feelings, notes), a preview of what the curator sees now, messages, and who opened the data.
 
 **Curator**
-- My group: students sorted by level (Urgent, Attention, Watch, All clear), the main signal, case status and new messages.
+- My groups: a group picker (ISU-25-1-1 … ISU-25-3-2 or all groups, the chosen one is remembered), students sorted by level (Urgent, Attention, Watch, All clear), the main signal, case status and new messages.
 - A student's card: signals with a suggested step, charts of the shared data only, messages, notes, case status.
-- Signals: every signal of the group, the most serious first. Access log. How it works.
+- Signals: every signal of all groups, with the student's group, the most serious first. Access log. How it works.
 
 Each menu item opens its own screen; nothing else is on the page. The chosen item is highlighted and moves to the right.
 
@@ -60,7 +60,7 @@ Next.js 16 (App Router, route handlers as the API), React 19, TypeScript, Tailwi
 
 Storage: with `DATABASE_URL` (or `POSTGRES_URL`) set, data goes to PostgreSQL and the tables are created on the first request.
 Without it the server keeps the demo data in memory, which resets when the server restarts.
-"Reset demo data" on the curator's group screen restores the starting data in both modes.
+"Reset demo data" on the curator's groups screen restores the starting data in both modes.
 
 ## Run locally
 
@@ -87,7 +87,7 @@ Open http://localhost:3000. To use a database locally, set `DATABASE_URL` to a P
 
 1. Import the repository on vercel.com/new and deploy.
 2. In the project, open Storage, add a Postgres database (Neon) and connect it to the project. Vercel adds the connection string as an environment variable.
-3. Redeploy. The group screen says "Data is stored in the database" when the database is in use.
+3. Redeploy. A step-by-step guide in Russian: [docs/VERCEL-GUIDE.ru.md](docs/VERCEL-GUIDE.ru.md). The groups screen says "Data is stored in the database" when the database is in use.
 
 Connect the database before testing on Vercel: without it each server instance keeps its own memory,
 so a check-in made on a phone may not reach the curator. `GET /api/me` shows `"storage":"postgres"` when the database is used.
@@ -100,7 +100,7 @@ so a check-in made on a phone may not reach the curator. `GET /api/me` shows `"s
 | `GET`, `PATCH /api/me` | student | Own data, signals and log; change consent |
 | `POST /api/me/checkins` | student | Save a check-in |
 | `POST /api/me/messages` | student | Write to the curator |
-| `GET /api/students` | curator | The group with levels and signals |
+| `GET /api/students` | curator | All students with their group, levels and signals |
 | `GET`, `PATCH /api/students/:id` | curator | A student's shared data; change the case status |
 | `POST /api/students/:id/messages` | curator | Write to the student |
 | `POST /api/demo/reset` | curator | Restore the demo data |

@@ -2,10 +2,11 @@
 
 import { useId, useState } from "react";
 import { api, useApi } from "@/lib/api-client";
-import { CASE_STATUSES, type CaseStatus } from "@/lib/cohort";
+import { CASE_STATUSES, type CaseStatus, DEMO_GROUP, GROUPS } from "@/lib/cohort";
 import { LEVELS, type Level, type Metric, METRIC_GROUP, METRICS } from "@/lib/health";
 import { SOURCES } from "@/lib/i18n-avega";
 import { useT } from "@/lib/i18n";
+import { readItem, writeItem } from "@/lib/storage";
 import type { CohortView, StudentDetail, StudentSummary } from "@/lib/views";
 import Button from "../Button";
 import Icon from "../Icon";
@@ -23,6 +24,9 @@ const LEVEL_DOT: Record<Level, string> = {
   urgent: "bg-red",
 };
 
+const ALL = "all";
+const GROUP_KEY = "avega-curator-group";
+
 function StorageNote({ storage }: { storage: CohortView["storage"] }) {
   const t = useT();
   return (
@@ -39,6 +43,16 @@ export function GroupView({ onToast }: CuratorViewProps) {
   const cohort = useApi<CohortView>("/api/students");
   const [open, setOpen] = useState<string | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  // The chosen group is remembered between tabs and visits. The list renders only after the
+  // data loads in the browser, so reading storage here cannot cause a hydration mismatch.
+  const [group, setGroup] = useState<string>(() => {
+    const saved = readItem(GROUP_KEY);
+    return saved === ALL || GROUPS.some(([code]) => code === saved) ? saved! : DEMO_GROUP;
+  });
+  function choose(next: string) {
+    setGroup(next);
+    writeItem(GROUP_KEY, next);
+  }
 
   if (open) {
     return (
@@ -54,7 +68,9 @@ export function GroupView({ onToast }: CuratorViewProps) {
     );
   }
   if (!cohort.data) return <LoadState error={cohort.error} onRetry={cohort.reload} />;
-  const { students, storage } = cohort.data;
+  const { storage } = cohort.data;
+  const all = cohort.data.students;
+  const students = group === ALL ? all : all.filter((student) => student.group === group);
   const counts = LEVELS.map((level) => ({ level, count: students.filter((student) => student.level === level).length })).reverse();
 
   async function reset() {
@@ -70,7 +86,30 @@ export function GroupView({ onToast }: CuratorViewProps) {
 
   return (
     <>
-      <PageHead title={t.avega.curator.heading} lead={t.avega.curator.lead(students[0]?.group ?? "", students.length)} />
+      <PageHead
+        title={t.avega.curator.heading}
+        lead={t.avega.curator.lead(group === ALL ? t.avega.curator.allGroups : t.avega.curator.groupName(group), students.length)}
+      />
+
+      <div role="group" aria-label={t.avega.curator.pickGroup} className="flex flex-wrap gap-2">
+        {[ALL, ...GROUPS.map(([code]) => code)].map((code) => {
+          const members = code === ALL ? all : all.filter((student) => student.group === code);
+          const worst = members.reduce<Level>((top, student) => (LEVELS.indexOf(student.level) > LEVELS.indexOf(top) ? student.level : top), "ok");
+          return (
+            <button
+              key={code}
+              type="button"
+              aria-pressed={group === code}
+              onClick={() => choose(code)}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-card px-4 text-sm font-semibold text-ink-2 transition-[scale,background-color,color] duration-150 ease-out hover:bg-brand-soft active:scale-97 aria-pressed:border-transparent aria-pressed:bg-linear-to-b aria-pressed:from-(--btn-from) aria-pressed:to-(--btn-to) aria-pressed:text-on-btn aria-pressed:shadow-btn"
+            >
+              <span aria-hidden="true" className={`size-2.5 rounded-full ${LEVEL_DOT[worst]}`} />
+              {code === ALL ? t.avega.curator.allGroups : t.avega.curator.groupName(code)}
+              <span className="tabular-nums opacity-70">{members.length}</span>
+            </button>
+          );
+        })}
+      </div>
 
       <ul aria-label={t.avega.curator.counts} className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 lg:grid-cols-4">
         {counts.map(({ level, count }) => (
@@ -85,7 +124,7 @@ export function GroupView({ onToast }: CuratorViewProps) {
         <ul className="divide-y divide-line">
           {students.map((student) => (
             <li key={student.id}>
-              <StudentRow student={student} onOpen={() => {
+              <StudentRow student={student} showGroup={group === ALL} onOpen={() => {
                 setOpen(student.id);
                 scrollTo({ top: 0 });
               }} />
@@ -115,7 +154,7 @@ export function GroupView({ onToast }: CuratorViewProps) {
   );
 }
 
-function StudentRow({ student, onOpen }: { student: StudentSummary; onOpen: () => void }) {
+function StudentRow({ student, showGroup, onOpen }: { student: StudentSummary; showGroup: boolean; onOpen: () => void }) {
   const t = useT();
   const top = student.flags[0];
   const initials = student.name
@@ -133,8 +172,9 @@ function StudentRow({ student, onOpen }: { student: StudentSummary; onOpen: () =
         <span aria-hidden="true" className={`absolute -right-0.5 -bottom-0.5 size-3.5 rounded-full ring-2 ring-card ${LEVEL_DOT[student.level]}`} />
       </span>
       <span className="min-w-0">
-        <span className="block truncate font-semibold">{student.name}</span>
+        <span className="block font-semibold [overflow-wrap:anywhere]">{student.name}</span>
         <span className="block text-sm text-muted">
+          {showGroup && `${t.avega.curator.groupName(student.group)} · `}
           {t.avega.curator.lastCheckin}: {ago(student.lastAt, t)}
         </span>
       </span>
@@ -187,7 +227,7 @@ function StudentCard({ id, onBack, onToast }: { id: string; onBack: () => void; 
         <div className="min-w-0 flex-1">
           <h1 className="text-3xl font-bold tracking-tight">{student.name}</h1>
           <p className="mt-1 text-muted">
-            {student.group} · {cu.lastCheckin}: {ago(student.lastAt, t)}
+            {cu.groupName(student.group)} · {cu.lastCheckin}: {ago(student.lastAt, t)}
           </p>
           <p className="mt-2 text-sm text-ink-2">
             {groups.length ? `${cu.shares}: ${groups.map((group) => cu.groups[group]).join(", ")}` : cu.sharesNothing}
@@ -278,7 +318,9 @@ export function AlertsView() {
             <li key={`${student.id}-${flag.rule}-${flag.metric ?? ""}-${index}`} className={`${CARD} flex flex-col gap-3 sm:flex-row sm:items-start`}>
               <LevelBadge level={flag.level} />
               <div className="min-w-0 flex-1">
-                <p className="font-semibold">{student.name}</p>
+                <p className="font-semibold">
+                  {student.name} <span className="font-normal text-muted">· {t.avega.curator.groupName(student.group)}</span>
+                </p>
                 <p className="mt-0.5">{flagText(flag, t)}</p>
                 <p className="mt-1 text-sm text-muted">{flag.rule === "bp-crisis" ? t.avega.crisis : t.avega.actions[flag.level]}</p>
               </div>

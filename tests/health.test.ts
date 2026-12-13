@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createCohort } from "../src/lib/cohort.ts";
+import { createCohort, GROUPS } from "../src/lib/cohort.ts";
 import { flags, norm, type Reading, riskLevel, series, shared, sharedGroups, type Values } from "../src/lib/health.ts";
 import { parseCheckIn, parseConsent, parseMessage, parseStatus } from "../src/lib/validate.ts";
 
@@ -78,7 +78,11 @@ test("demo cohort shows each designed case to the curator", () => {
     const student = cohort.find((item) => item.id === id)!;
     return riskLevel(flags(shared(student.readings, student.consent), NOW, sharedGroups(student.consent)));
   };
-  assert.equal(cohort.length, 8);
+  assert.equal(cohort.length, 80);
+  for (const [group, size] of GROUPS) assert.equal(cohort.filter((student) => student.group === group).length, size, group);
+  assert.equal(new Set(cohort.map((student) => student.name)).size, 80, "names are unique");
+  // Only the designed case is urgent, so it opens first in its group.
+  assert.deepEqual(cohort.filter((student) => level(student.id) === "urgent").map((student) => student.id), ["s8"]);
   assert.equal(level("s1"), "ok");
   assert.equal(level("s2"), "attention");
   assert.equal(level("s3"), "attention");

@@ -53,10 +53,11 @@ function postgresStore(url: string): Store {
 
   async function seed(tx: postgres.TransactionSql) {
     const cohort = createCohort(new Date());
-    for (const student of cohort) {
-      await tx`insert into students (id, name, grp, consent, status)
-        values (${student.id}, ${student.name}, ${student.group}, ${sql.json({ ...student.consent })}, ${student.status})`;
-    }
+    // One statement per table: 80 students would otherwise mean 80 round trips to the database.
+    const students = cohort.map((s) => ({ id: s.id, name: s.name, grp: s.group, consent: { ...s.consent }, status: s.status }));
+    await tx`insert into students (id, name, grp, consent, status)
+      select * from jsonb_to_recordset(${sql.json(students)})
+        as x(id text, name text, grp text, consent jsonb, status text)`;
     const readings = cohort.flatMap((student) =>
       student.readings.map((r) => ({ student_id: student.id, at: r.at, source: r.source, vals: r.values, note: r.note ?? null, habits: r.habits ?? null })),
     );
