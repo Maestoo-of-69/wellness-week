@@ -91,6 +91,11 @@ export function GroupView({ onToast }: CuratorViewProps) {
         lead={t.avega.curator.lead(group === ALL ? t.avega.curator.allGroups : t.avega.curator.groupName(group), students.length)}
       />
 
+      <p className="-mt-2 flex items-start gap-2 text-sm text-muted">
+        <Icon name="users" className="mt-0.5 size-4 shrink-0" />
+        {t.avega.curator.generated}
+      </p>
+
       <div role="group" aria-label={t.avega.curator.pickGroup} className="flex flex-wrap gap-2">
         {[ALL, ...GROUPS.map(([code]) => code)].map((code) => {
           const members = code === ALL ? all : all.filter((student) => student.group === code);
