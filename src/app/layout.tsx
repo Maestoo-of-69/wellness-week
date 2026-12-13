@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   // The title depends on the language, so Dashboard renders it.
   description: "Choose daily healthy habits, mark them for seven days and see your weekly progress.",
   openGraph: {
-    title: "Wellness Week: healthy habit tracker",
+    title: "AVEGA Wellness Week: healthy habit tracker",
     description: "Choose daily healthy habits, mark them for seven days and see your weekly progress.",
     type: "website",
   },

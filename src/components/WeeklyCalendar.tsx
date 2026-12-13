@@ -24,7 +24,11 @@ export default function WeeklyCalendar({ habitName, done, today, onToggle }: Wee
         const status = day > today ? "future" : isDone ? "done" : day === today ? "open" : "missed";
         const border = day === today ? "border-2 border-brand" : "border border-line enabled:hover:border-brand";
         return (
-          <li key={day}>
+          <li key={day} className="relative">
+            {/* A link between neighbouring marks makes the streak visible. */}
+            {isDone && done[day + 1] && day < today && (
+              <span aria-hidden="true" className="stamp absolute top-[26px] -right-1.5 z-1 h-1.5 w-2 bg-accent-green" />
+            )}
             <button
               type="button"
               disabled={status === "future"}
@@ -32,11 +36,15 @@ export default function WeeklyCalendar({ habitName, done, today, onToggle }: Wee
               aria-pressed={status === "done"}
               aria-current={day === today ? "date" : undefined}
               onClick={() => onToggle(day)}
-              className={`flex h-12 w-full flex-col items-center justify-center rounded-xl text-xs font-semibold transition-[scale,background-color] duration-150 ease-out enabled:active:scale-95 ${border} ${STYLES[status]}`}
+              className={`flex h-13 w-full flex-col items-center justify-center rounded-xl text-xs font-semibold transition-[scale,background-color] duration-150 ease-out enabled:active:scale-95 ${border} ${STYLES[status]}`}
             >
               {day + 1}
-              <span className="grid h-4 place-items-center">
-                {status === "done" && <Icon name="check" className="size-4" />}
+              <span className="mt-0.5 grid h-[18px] place-items-center">
+                {status === "done" && (
+                  <span className="stamp grid size-[18px] place-items-center rounded-full bg-green text-card">
+                    <Icon name="check" className="size-3.5" />
+                  </span>
+                )}
                 {status === "missed" && <Icon name="minus" className="size-4" />}
               </span>
             </button>

@@ -5,9 +5,9 @@ import type { Category, Filter, SampleKey } from "./types";
 export type Lang = "en" | "ru";
 
 const en = {
-  title: "Wellness Week: healthy habit tracker",
+  title: "AVEGA Wellness Week: healthy habit tracker",
   skip: "Skip to the habits",
-  nav: { label: "Sections", habits: "Habits", progress: "Progress", advice: "Advice" },
+  nav: { label: "Sections", overview: "Overview", habits: "Habits", progress: "Progress", advice: "Advice", achievements: "Achievements", week: "Week", support: "Support" },
   language: "Interface language",
   darkTheme: "Dark theme",
   welcome: {
@@ -20,7 +20,7 @@ const en = {
           ? `All ${total} habits are done today. Great work!`
           : `${done} of ${total} habits are done today. Every mark counts.`,
     pickDay: "Current day",
-    imageAlt: "A path with seven markers leads across green hills to the rising sun",
+    imageAlt: "A man runs along a gravel path between green fields under a blue sky",
   },
   habits: {
     heading: "Your habits",
@@ -40,6 +40,10 @@ const en = {
     emptyFilterTitle: "Nothing in this category",
     emptyFilterText: "Choose another category or add a new habit.",
     showAll: "Show all habits",
+    count: (total: number) => (total === 1 ? "1 habit" : `${total} habits`),
+    onTrack: "on track",
+    behind: "needs attention",
+    soFar: (value: number) => `${value}% so far`,
   },
   categories: { all: "All", movement: "Movement", nutrition: "Nutrition", sleep: "Sleep", mind: "Mind" } satisfies Record<Filter, string>,
   form: {
@@ -61,7 +65,7 @@ const en = {
     heading: "Weekly progress",
     marks: (done: number, total: number) => `${done} of ${total} marks completed`,
     formula: "Completed marks ÷ (habits × 7 days)",
-    byDay: "Habits done each day",
+    series: "Show on the chart",
     bar: (day: number, done: number, total: number) => `Day ${day}: ${done} of ${total}`,
   },
   stats: {
@@ -81,6 +85,7 @@ const en = {
   advice: {
     heading: "Advice for today",
     focus: (category: string, value: number) => `Focus on ${category.toLowerCase()}: ${value}% done so far`,
+    now: "What you can do now",
     noFocus: "Tips will adapt to your habits once you add some.",
     tips: {
       movement: ["Attach a walk to something you already do, such as lunch.", "Split 30 minutes into three short walks.", "Put your shoes by the door in the evening."],
@@ -117,6 +122,7 @@ const en = {
     updated: (name: string) => `“${name}” was updated`,
     removed: (name: string) => `“${name}” was removed`,
     reset: "The sample week is back",
+    achievement: (name: string) => `New achievement: ${name}`,
   },
   samples: {
     water: ["Drink water", "8 glasses"],
@@ -130,6 +136,7 @@ const en = {
   } satisfies Record<SampleKey, [string, string]>,
   footer: {
     about: "Final project for the course “Introduction to Web Design”. Your data stays in this browser.",
+    photo: "Photo: Jenny Hill, Unsplash, CC0.",
     source: "Source code on GitHub",
   },
 };
@@ -143,9 +150,9 @@ function ruDays(count: number): string {
 }
 
 const ru: Dictionary = {
-  title: "Wellness Week: трекер здоровых привычек",
+  title: "AVEGA Wellness Week: трекер здоровых привычек",
   skip: "Перейти к привычкам",
-  nav: { label: "Разделы", habits: "Привычки", progress: "Прогресс", advice: "Советы" },
+  nav: { label: "Разделы", overview: "Обзор", habits: "Привычки", progress: "Прогресс", advice: "Советы", achievements: "Достижения", week: "Неделя", support: "Поддержка" },
   language: "Язык интерфейса",
   darkTheme: "Тёмная тема",
   welcome: {
@@ -158,7 +165,7 @@ const ru: Dictionary = {
           ? "Все привычки на сегодня выполнены. Отличная работа!"
           : `Сегодня выполнено ${done} из ${total}. Каждая отметка важна.`,
     pickDay: "Текущий день",
-    imageAlt: "Тропа с семью отметками ведёт через зелёные холмы к восходящему солнцу",
+    imageAlt: "Мужчина бежит по грунтовой дороге среди зелёных полей под голубым небом",
   },
   habits: {
     heading: "Ваши привычки",
@@ -178,6 +185,10 @@ const ru: Dictionary = {
     emptyFilterTitle: "В этой категории пусто",
     emptyFilterText: "Выберите другую категорию или добавьте привычку.",
     showAll: "Показать все привычки",
+    count: (total) => `привычек: ${total}`,
+    onTrack: "всё по плану",
+    behind: "требует внимания",
+    soFar: (value) => `уже ${value}%`,
   },
   categories: { all: "Все", movement: "Движение", nutrition: "Питание", sleep: "Сон", mind: "Спокойствие" },
   form: {
@@ -199,7 +210,7 @@ const ru: Dictionary = {
     heading: "Прогресс недели",
     marks: (done, total) => `Выполнено отметок: ${done} из ${total}`,
     formula: "Выполненные отметки ÷ (привычки × 7 дней)",
-    byDay: "Выполнено по дням",
+    series: "Показать на графике",
     bar: (day, done, total) => `День ${day}: ${done} из ${total}`,
   },
   stats: {
@@ -219,6 +230,7 @@ const ru: Dictionary = {
   advice: {
     heading: "Советы на сегодня",
     focus: (category, value) => `В фокусе ${category.toLowerCase()}: выполнено ${value}%`,
+    now: "Что можно сделать сейчас",
     noFocus: "Советы подстроятся под привычки, когда вы их добавите.",
     tips: {
       movement: ["Привяжите прогулку к привычному делу, например к обеду.", "Разделите 30 минут на три короткие прогулки.", "С вечера поставьте обувь у двери."],
@@ -231,7 +243,7 @@ const ru: Dictionary = {
   achievements: {
     heading: "Достижения",
     earned: "Получено",
-    locked: "Ещё не получено",
+    locked: "Не получено",
     items: {
       streak: ["Три подряд", "Выполняйте одну привычку три дня подряд."],
       perfectDay: ["Идеальный день", "Выполните все привычки за один день."],
@@ -255,6 +267,7 @@ const ru: Dictionary = {
     updated: (name) => `Привычка «${name}» изменена`,
     removed: (name) => `Привычка «${name}» удалена`,
     reset: "Пример недели восстановлен",
+    achievement: (name) => `Новое достижение: ${name}`,
   },
   samples: {
     water: ["Пить воду", "8 стаканов"],
@@ -268,6 +281,7 @@ const ru: Dictionary = {
   },
   footer: {
     about: "Итоговый проект по курсу «Введение в веб-дизайн». Данные остаются в этом браузере.",
+    photo: "Фото: Jenny Hill, Unsplash, CC0.",
     source: "Исходный код на GitHub",
   },
 };

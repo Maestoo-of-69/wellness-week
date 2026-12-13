@@ -16,8 +16,14 @@ const PATHS = {
   moon: "M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500Z",
   flame: "M12 21c-3.600 0-6-2.400-6-5.700 0-4 3.500-5.300 4-10.300 3 1.500 4 4 3.800 6.200 1-.5 1.600-1.400 1.800-2.400 1.600 1.600 2.400 4 2.400 6.200C18 18.600 15.600 21 12 21Z",
   star: "M12 3.800l2.500 5.200 5.700.8-4.100 4 1 5.600-5.100-2.700-5.100 2.700 1-5.600-4.100-4 5.700-.8Z",
+  home: "M4 11.500 12 4.500l8 7M6 10v9.500h12V10M10 19.500V14h4v5.500",
+  list: "M4.500 6.500l1.300 1.300L8.300 5M4.500 12.500l1.300 1.300 2.500-2.800M4.500 18.500l1.300 1.300 2.500-2.800M12 6.500h8M12 12.500h8M12 18.500h8",
+  chart: "M4 4v16h16M7.500 15l3.500-4 3 2.500L19.500 7",
+  bulb: "M9 17.500h6M10 20.500h4M12 3.500a6 6 0 0 0-3.500 10.900c.4.3.5.8.5 1.300v1.800h6v-1.800c0-.5.1-1 .5-1.300A6 6 0 0 0 12 3.500Z",
+  medal: "M7 15a5 5 0 1 0 10 0 5 5 0 1 0-10 0M9 11 6 3.500h4l2 4.500 2-4.500h4L15 11",
+  balance: "M4 4h7v7H4ZM13 4h7v7h-7ZM4 13h7v7H4ZM13 13h7v7h-7Z",
+  half: "M3.500 12a8.500 8.500 0 1 0 17 0 8.500 8.500 0 1 0-17 0M12 3.500v17M15 8h2.500M15 12h4M15 16h2.500",
   alert: "M12 8v5M12 16.200v.1M3.500 12a8.500 8.500 0 1 0 17 0 8.500 8.500 0 1 0-17 0",
-  lock: "M6.500 11h11v8.500h-11ZM8.500 11V8a3.500 3.500 0 0 1 7 0v3",
 } as const;
 
 export type IconName = keyof typeof PATHS;
@@ -46,8 +52,16 @@ export default function Icon({ name, className = "size-5" }: IconProps) {
 
 /** Each category has its own colour and icon, so colour is never the only cue. */
 export const CATEGORY_TONE: Record<Category, string> = {
-  movement: "bg-brand-soft text-brand-ink",
+  movement: "bg-coral-soft text-coral-ink",
   nutrition: "bg-green-soft text-green-ink",
-  sleep: "bg-teal-soft text-teal-ink",
-  mind: "bg-amber-soft text-amber-ink",
+  sleep: "bg-brand-soft text-brand-ink",
+  mind: "bg-violet-soft text-violet-ink",
+};
+
+/** Line colour of each category in charts. */
+export const CATEGORY_ACCENT: Record<Category, string> = {
+  movement: "text-accent-coral",
+  nutrition: "text-accent-green",
+  sleep: "text-accent-blue",
+  mind: "text-accent-violet",
 };

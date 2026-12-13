@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="mt-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-line py-6 text-ink-2">
       <p className="max-w-xl">
-        <strong className="text-ink">Wellness Week, 2026.</strong> {t.footer.about}
+        <strong className="text-ink">AVEGA Wellness Week, 2026.</strong> {t.footer.about} {t.footer.photo}
       </p>
       <a
         href="https://github.com/Maestoo-of-69/wellness-week"

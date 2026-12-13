@@ -10,15 +10,15 @@ interface StatisticsCardProps {
 
 export default function StatisticsCard({ icon, tone, label, value, hint }: StatisticsCardProps) {
   return (
-    <li className="flex flex-col gap-3 rounded-card border border-line bg-card p-4 sm:flex-row sm:gap-4 sm:p-5 shadow-card">
-      <span className={`grid size-11 shrink-0 place-items-center rounded-tile ${tone}`}>
-        <Icon name={icon} className="size-6" />
-      </span>
-      <div className="min-w-0">
-        <h3 className="text-sm font-medium text-muted">{label}</h3>
-        <p className="mt-0.5 text-xl leading-snug font-bold wrap-anywhere">{value}</p>
-        <p className="mt-0.5 text-sm wrap-anywhere text-ink-2">{hint}</p>
+    <li className="flex flex-col rounded-card border border-line bg-card p-4 shadow-card sm:px-5">
+      <div className="flex items-start justify-between gap-2">
+        <h3 className="pt-1 text-sm text-muted">{label}</h3>
+        <span className={`grid size-9 shrink-0 place-items-center rounded-xl ${tone}`}>
+          <Icon name={icon} />
+        </span>
       </div>
+      <p className="mt-2 text-xl leading-tight font-bold tracking-tight wrap-anywhere sm:text-2xl">{value}</p>
+      <p className="mt-1 text-sm wrap-anywhere text-muted">{hint}</p>
     </li>
   );
 }
