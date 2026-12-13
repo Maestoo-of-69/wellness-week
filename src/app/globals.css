@@ -197,6 +197,16 @@ dialog::backdrop {
   @apply min-h-11 rounded-full border border-line bg-pill px-5 text-ink-2 transition-[scale,background-color] duration-150 ease-out hover:bg-brand-soft active:scale-97 aria-pressed:border-transparent aria-pressed:bg-linear-to-b aria-pressed:from-(--btn-from) aria-pressed:to-(--btn-to) aria-pressed:font-semibold aria-pressed:text-on-btn aria-pressed:shadow-btn;
 }
 
+/* A newly opened tab fades in. Only after the first paint. */
+html[data-live] .view {
+  transition: opacity 200ms var(--ease-out), translate 200ms var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
 /* A mark "stamps" in. Only after the first paint, so the page does not pop on load. */
 html[data-live] .stamp {
   transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);

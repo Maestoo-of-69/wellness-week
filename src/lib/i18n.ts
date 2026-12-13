@@ -1,12 +1,14 @@
 import { createContext, useContext } from "react";
+import { avegaTexts } from "./i18n-avega";
 import type { AchievementId } from "./progress";
 import type { Category, Filter, SampleKey } from "./types";
 
 export type Lang = "en" | "ru";
 
 const en = {
+  avega: avegaTexts.en,
   title: "AVEGA Wellness Week: healthy habit tracker",
-  skip: "Skip to the habits",
+  skip: "Skip to the content",
   nav: { label: "Sections", overview: "Overview", habits: "Habits", progress: "Progress", advice: "Advice", achievements: "Achievements", week: "Week", support: "Support" },
   language: "Interface language",
   darkTheme: "Dark theme",
@@ -135,7 +137,7 @@ const en = {
     reading: ["Read a book", "20 pages"],
   } satisfies Record<SampleKey, [string, string]>,
   footer: {
-    about: "Final project for the course “Introduction to Web Design”. Your data stays in this browser.",
+    about: "Final project for the course “Introduction to Web Design”. Habits stay in this browser; health check-ins go to the AVEGA demo server. All people in the demo are fictional.",
     photo: "Photo: Jenny Hill, Unsplash, CC0.",
     source: "Source code on GitHub",
   },
@@ -150,8 +152,9 @@ function ruDays(count: number): string {
 }
 
 const ru: Dictionary = {
+  avega: avegaTexts.ru,
   title: "AVEGA Wellness Week: трекер здоровых привычек",
-  skip: "Перейти к привычкам",
+  skip: "Перейти к содержимому",
   nav: { label: "Разделы", overview: "Обзор", habits: "Привычки", progress: "Прогресс", advice: "Советы", achievements: "Достижения", week: "Неделя", support: "Поддержка" },
   language: "Язык интерфейса",
   darkTheme: "Тёмная тема",
@@ -280,7 +283,7 @@ const ru: Dictionary = {
     reading: ["Читать книгу", "20 страниц"],
   },
   footer: {
-    about: "Итоговый проект по курсу «Введение в веб-дизайн». Данные остаются в этом браузере.",
+    about: "Итоговый проект по курсу «Введение в веб-дизайн». Привычки остаются в этом браузере, отметки здоровья уходят на демо-сервер AVEGA. Все люди в демо вымышлены.",
     photo: "Фото: Jenny Hill, Unsplash, CC0.",
     source: "Исходный код на GitHub",
   },
