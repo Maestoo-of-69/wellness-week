@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { achievements, bestHabit, focusCategory, mostMissedHabit, percent, streak, weekProgress } from "../src/lib/progress.ts";
+import { achievements, bestHabit, categoryProgress, focusCategory, mostMissedHabit, percent, streak, weekProgress } from "../src/lib/progress.ts";
 import { createSampleWeek } from "../src/lib/sample-data.ts";
 import { parseWeek } from "../src/lib/storage.ts";
 import type { Habit } from "../src/lib/types.ts";
@@ -37,6 +37,16 @@ test("streak survives an unfinished current day and breaks on a missed one", () 
   assert.equal(streak(habit("1111000"), 3), 4);
   assert.equal(streak(habit("1100000"), 3), 0);
   assert.equal(streak(habit("0000000"), 0), 0);
+});
+
+test("category progress and achievement values follow the marks", () => {
+  const { habits, today } = createSampleWeek();
+  assert.deepEqual(categoryProgress(habits, "sleep", today), { count: 2, percent: 38, byDay: [0, 100, 50, 0] });
+  assert.equal(categoryProgress([], "sleep", today).percent, 0);
+  assert.deepEqual(
+    achievements(habits, today).map(({ value, target, earned }) => [value, target, earned]),
+    [[3, 3, true], [7, 8, false], [4, 4, true], [39, 50, false]],
+  );
 });
 
 test("the current day is never counted as missed", () => {

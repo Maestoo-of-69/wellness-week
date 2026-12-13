@@ -50,32 +50,54 @@ export function mostMissedHabit(habits: Habit[], today: number) {
   return worst;
 }
 
+/** A category is "on track" from this share of marks up to the current day. */
+export const ON_TRACK = 70;
+
+/** Completion of one category so far, in total and for each day up to the current one. */
+export function categoryProgress(habits: Habit[], category: Category, today: number) {
+  const group = habits.filter((habit) => habit.category === category);
+  const done = group.reduce((sum, habit) => sum + doneCount(habit, today), 0);
+  return {
+    count: group.length,
+    percent: percent(done, group.length * (today + 1)),
+    byDay: Array.from({ length: today + 1 }, (_, day) => percent(dayDone(group, day), group.length)),
+  };
+}
+
 /** The category with the lowest completion rate so far; null without habits. */
 export function focusCategory(habits: Habit[], today: number) {
   let focus: { category: Category; percent: number } | null = null;
   for (const category of CATEGORIES) {
-    const group = habits.filter((habit) => habit.category === category);
-    if (group.length === 0) continue;
-    const done = group.reduce((sum, habit) => sum + doneCount(habit, today), 0);
-    const rate = percent(done, group.length * (today + 1));
-    if (!focus || rate < focus.percent) focus = { category, percent: rate };
+    const { count, percent: rate } = categoryProgress(habits, category, today);
+    if (count > 0 && (!focus || rate < focus.percent)) focus = { category, percent: rate };
   }
   return focus;
 }
 
 export type AchievementId = "streak" | "perfectDay" | "balance" | "halfway";
 
-export function achievements(habits: Habit[], today: number): { id: AchievementId; earned: boolean }[] {
+export interface Achievement {
+  id: AchievementId;
+  /** Best result so far, never above the target. */
+  value: number;
+  target: number;
+  earned: boolean;
+}
+
+export function achievements(habits: Habit[], today: number): Achievement[] {
   const days = Array.from({ length: today + 1 }, (_, day) => day);
+  const categoriesOn = (day: number) =>
+    CATEGORIES.filter((category) => habits.some((habit) => habit.category === category && habit.done[day])).length;
+  const item = (id: AchievementId, value: number, target: number): Achievement => ({
+    id,
+    value: Math.min(value, target),
+    target,
+    earned: target > 0 && value >= target,
+  });
   return [
-    { id: "streak", earned: habits.some((habit) => streak(habit, today) >= 3) },
-    { id: "perfectDay", earned: habits.length > 0 && days.some((day) => dayDone(habits, day) === habits.length) },
-    {
-      id: "balance",
-      earned: days.some((day) =>
-        CATEGORIES.every((category) => habits.some((habit) => habit.category === category && habit.done[day])),
-      ),
-    },
-    { id: "halfway", earned: weekProgress(habits, today).percent >= 50 },
+    item("streak", Math.max(0, ...habits.map((habit) => streak(habit, today))), 3),
+    item("perfectDay", Math.max(...days.map((day) => dayDone(habits, day))), habits.length),
+    item("balance", Math.max(...days.map(categoriesOn)), CATEGORIES.length),
+    item("halfway", weekProgress(habits, today).percent, 50),
   ];
 }
