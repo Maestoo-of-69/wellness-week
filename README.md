@@ -1,20 +1,23 @@
-# Wellness Week
+# AVEGA Wellness Week
 
 A web application for choosing daily healthy habits and tracking them visually during one week.
 Final project for the course "Introduction to Web Design" (topic 8, Wellness Week: Healthy Habit Tracker).
+The site is called AVEGA Wellness Week: it uses the name and visual style of AVEGA.
 
-![Wellness Week on a desktop screen](docs/screenshots/desktop.png)
+![AVEGA Wellness Week on a desktop screen](docs/screenshots/desktop.png)
 
 ## Features
 
 - Add, edit and remove habits, with form validation and a confirmation before removal.
 - Mark a habit as done for the current day or any earlier day of the week.
-- Filter habits by category: movement, nutrition, sleep, mind.
-- Weekly progress as a ring and a chart by day.
+- A day picker in the welcome panel: the bar under each day shows how many habits were done.
+- Filter habits by category with tiles that also show the completion rate, a small chart and the state of each category.
+- Weekly progress as a ring and a line chart by day, for all habits or for one category.
 - Statistics: done today, longest current streak, most regular habit, habit that needs attention.
-- Advice for the category with the lowest completion rate, and four achievements.
-- English and Russian interface. The first visit asks for the language; it can be changed in the header.
+- Advice for the category with the lowest completion rate, and four achievements with progress towards each one.
+- English and Russian interface. The first visit asks for the language; it can be changed at any time.
 - Light and dark themes.
+- A sidebar on wide screens and a top bar on phones and tablets.
 - Habits, language and theme are kept in the browser (localStorage). Demo data can be restored at any time.
 
 Weekly progress = completed marks ÷ (number of habits × 7 days) × 100. For example, 22 of 56 marks is 39%.
@@ -59,9 +62,10 @@ tests/            unit tests
 
 ## Design
 
-The visual language (palette, rounded cards, outline icons, wave background) follows AVEGA,
-the author's team project. Text and button colours were darkened to reach a contrast of at least 4.5:1.
-The illustration was drawn for this project.
+The visual language (sidebar, waves, palette, cards coloured by state, charts with round tabs, outline icons) follows AVEGA. Text and button colours were darkened to reach a contrast of at least 4.5:1.
+
+Photograph: [Runner](https://commons.wikimedia.org/wiki/File:Runner_(Unsplash).jpg) by Jenny Hill, Unsplash,
+CC0 (public domain), cropped and resized.
 
 ## Links
 
@@ -70,4 +74,4 @@ The illustration was drawn for this project.
 
 ## Author
 
-[Maestoo-of-69](https://github.com/Maestoo-of-69)
+Amir Temirkhan, group ISM 25-2-1 ([Maestoo-of-69](https://github.com/Maestoo-of-69))
