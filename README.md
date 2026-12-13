@@ -127,7 +127,7 @@ CC0 (public domain), cropped and resized.
 ## Links
 
 - Repository: https://github.com/Maestoo-of-69/wellness-week
-- Live website: will be added after the Vercel deployment
+- Live website: https://wellness-week69.vercel.app
 
 ## Author
 
